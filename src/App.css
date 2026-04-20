@@ -1,0 +1,350 @@
+/* ── Screen container ── */
+.screen {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Header ── */
+.aka-header {
+  background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink) 100%);
+  color: var(--white);
+  padding: 28px 24px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.aka-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.aka-org {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aka-org__name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.aka-org__tagline {
+  font-size: 12px;
+  opacity: 0.8;
+  letter-spacing: 0.2px;
+}
+
+/* ── Page title block ── */
+.page-title-block {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--gray-800);
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--gray-400);
+}
+
+/* ── Workshop info card ── */
+.workshop-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 16px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--green);
+}
+
+.workshop-card__badge {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+.workshop-card__name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-800);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.workshop-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+/* ── Ratings section ── */
+.ratings-section,
+.comments-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-800);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--pink-light);
+}
+
+/* ── Rating row ── */
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rating-label {
+  font-size: 14px;
+  color: var(--gray-600);
+  flex: 1;
+  line-height: 1.3;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--gray-200);
+  padding: 0 1px;
+  transition: color 0.1s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star:hover,
+.star--filled {
+  color: var(--gold);
+}
+
+.star:hover {
+  transform: scale(1.15);
+}
+
+.rating-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── Comments ── */
+.comments-input {
+  width: 100%;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--gray-800);
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.15s;
+  background: var(--gray-50);
+}
+
+.comments-input::placeholder {
+  color: var(--gray-400);
+}
+
+.comments-input:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: var(--white);
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--gray-400);
+  text-align: right;
+  display: block;
+}
+
+/* ── Error ── */
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  padding: 0 16px;
+  font-weight: 500;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 4px 16px 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(232, 97, 122, 0.4);
+}
+
+.btn--primary:not(.btn--disabled):hover {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-dark));
+  transform: translateY(-1px);
+}
+
+.btn--primary:not(.btn--disabled):active {
+  transform: translateY(0);
+}
+
+.btn--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--pink);
+  color: var(--pink);
+  width: auto;
+  margin: 0;
+  padding: 12px 28px;
+}
+
+.btn--outline:hover {
+  background: var(--pink-light);
+}
+
+/* ── Success screen ── */
+.success-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  margin: 32px 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(90, 138, 60, 0.35);
+}
+
+.success-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gray-800);
+}
+
+.success-message {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.success-score {
+  background: var(--pink-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--pink-dark);
+}
+
+@media (max-width: 480px) {
+  .rating-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .stars {
+    align-self: flex-start;
+  }
+
+  .star {
+    font-size: 34px;
+  }
+}
