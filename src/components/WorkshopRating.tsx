@@ -41,28 +41,42 @@ export function WorkshopRating() {
   })
   const [comment, setComment] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const [error, setError] = useState('')
+  const [attempted, setAttempted] = useState(false)
 
-  const allRated = Object.values(ratings).every((r) => r > 0)
+  const ratedCount = Object.values(ratings).filter((r) => r > 0).length
+  const allRated = ratedCount === RATING_CATEGORIES.length
 
-  const average =
-    allRated
-      ? (Object.values(ratings).reduce((a, b) => a + b, 0) / RATING_CATEGORIES.length).toFixed(1)
-      : null
+  const average = allRated
+    ? (Object.values(ratings).reduce((a, b) => a + b, 0) / RATING_CATEGORIES.length).toFixed(1)
+    : null
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!allRated) {
-      setError('Please rate all categories before submitting.')
+      setAttempted(true)
       return
     }
-    setError('')
     setSubmitted(true)
+  }
+
+  function handleReset() {
+    setSubmitted(false)
+    setAttempted(false)
+    setRatings({ overall: 0, content: 0, presenter: 0, relevance: 0, logistics: 0 })
+    setComment('')
   }
 
   if (submitted) {
     return (
       <div className="screen">
+        <header className="aka-header">
+          <div className="aka-crest" aria-hidden>ΑΚΑ</div>
+          <div className="aka-org">
+            <span className="aka-org__name">Alpha Kappa Alpha</span>
+            <span className="aka-org__tagline">Sorority, Incorporated®</span>
+          </div>
+        </header>
+
         <div className="success-card">
           <div className="success-icon" aria-hidden>✓</div>
           <h2 className="success-title">Thank You, Soror!</h2>
@@ -70,10 +84,22 @@ export function WorkshopRating() {
             Your feedback for <strong>{WORKSHOP.name}</strong> has been submitted.
           </p>
           <div className="success-score">
-            <span className="score-label">Your Average Rating</span>
+            <span className="score-label">Average Rating</span>
             <span className="score-value">{average} / 5</span>
           </div>
-          <button className="btn btn--outline" onClick={() => { setSubmitted(false); setRatings({ overall: 0, content: 0, presenter: 0, relevance: 0, logistics: 0 }); setComment('') }}>
+          <div className="ratings-breakdown">
+            {RATING_CATEGORIES.map(({ key, label }) => (
+              <div key={key} className="breakdown-row">
+                <span className="breakdown-label">{label}</span>
+                <div className="breakdown-stars" aria-label={`${ratings[key]} out of 5`}>
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <span key={s} className={`breakdown-star ${s <= ratings[key] ? 'breakdown-star--filled' : ''}`}>★</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <button className="btn btn--outline" onClick={handleReset}>
             Rate Another Workshop
           </button>
         </div>
@@ -108,13 +134,26 @@ export function WorkshopRating() {
 
       <form onSubmit={handleSubmit} noValidate>
         <section className="ratings-section">
-          <h3 className="section-title">Rate Your Experience</h3>
+          <div className="section-header">
+            <h3 className="section-title">Rate Your Experience</h3>
+            <span className="progress-badge">
+              {ratedCount} / {RATING_CATEGORIES.length}
+            </span>
+          </div>
+          {attempted && !allRated && (
+            <p className="form-error form-error--inline" role="alert">
+              Please rate all categories before submitting.
+            </p>
+          )}
           {RATING_CATEGORIES.map(({ key, label }) => (
             <StarRating
               key={key}
               label={label}
               value={ratings[key]}
-              onChange={(val) => setRatings((prev) => ({ ...prev, [key]: val }))}
+              onChange={(val) => {
+                setRatings((prev) => ({ ...prev, [key]: val }))
+              }}
+              hasError={attempted && ratings[key] === 0}
             />
           ))}
         </section>
@@ -133,12 +172,10 @@ export function WorkshopRating() {
           <span className="char-count">{comment.length} / 500</span>
         </section>
 
-        {error && <p className="form-error" role="alert">{error}</p>}
-
         <button
           type="submit"
           className={`btn btn--primary ${!allRated ? 'btn--disabled' : ''}`}
-          disabled={!allRated}
+          aria-disabled={!allRated}
         >
           Submit Rating
         </button>

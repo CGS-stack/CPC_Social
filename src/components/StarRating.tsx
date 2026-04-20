@@ -4,14 +4,18 @@ interface StarRatingProps {
   value: number
   onChange: (value: number) => void
   label: string
+  hasError?: boolean
 }
 
-export function StarRating({ value, onChange, label }: StarRatingProps) {
+export function StarRating({ value, onChange, label, hasError = false }: StarRatingProps) {
   const [hovered, setHovered] = useState(0)
 
   return (
-    <div className="rating-row">
-      <span className="rating-label">{label}</span>
+    <div className={`rating-row ${hasError ? 'rating-row--error' : ''}`}>
+      <div className="rating-row__header">
+        <span className="rating-label">{label}</span>
+        {hasError && <span className="rating-required">Required</span>}
+      </div>
       <div className="stars" role="group" aria-label={`${label} rating`}>
         {[1, 2, 3, 4, 5].map((star) => (
           <button
